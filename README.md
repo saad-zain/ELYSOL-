@@ -2,8 +2,13 @@
 
 مستودع مشروع واجهة متجر **ELYSOL | إيلي سول** للعبايات.
 
-## الفرع الجديد
-تم إنشاء الفرع `feat/elysol-storefront-design` ويحتوي على النموذج الأولي للواجهة الأمامية للمتجر في مجلد `storefront/`:
-- `storefront/index.html`: بنية الصفحة الرئيسية (شريط الترحيب، القسم الرئيسي، التصنيفات، أبرز العبايات، فلسفة التصميم، التذييل، وسلة التسوق الجانبية).
-- `storefront/styles.css`: التنسيق البصري والهوية اللونية واستجابة الشاشات (`RTL`).
-- `storefront/app.js`: تفاعل إضافة المنتجات إلى السلة وحساب الإجمالي وفتح/إغلاق السلة.
+## الفروع
+- `main`: الفرع الرئيسي.
+- `feat/elysol-storefront-design`: النسخة السابقة المحفوظة لواجهة المتجر قبل إضافة المعرض وتفاعلات البطاقات.
+- `feat/elysol-gallery-and-features` (فرع معاينة جديد مبني على `feat/elysol-storefront-design`): يحتوي على معرض صور المنتج التفاعلي وبطاقات المميزات المبدئية مع الحركات واللمس.
+
+## الملفات المعدلة في `feat/elysol-gallery-and-features`
+- `storefront/index.html`
+- `storefront/styles.css`
+- `storefront/app.js`
+- `README.md`
