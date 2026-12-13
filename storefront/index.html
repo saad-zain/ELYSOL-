@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELYSOL | إيلي سول — عبايات تليق بك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>تفاصيل تشبهك، وفخامة تليق بك — مرحباً بك في إيلي سول</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="ELYSOL إيلي سول">
+        <span class="brand-en">ELYSOL</span>
+        <span class="brand-divider">|</span>
+        <span class="brand-ar">إيلي سول</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#categories">التصنيفات</a>
+        <a href="#featured">العبايات المميزة</a>
+        <a href="#story">عن إيلي سول</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="سلة التسوق">
+          <span>السلة</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-tag">مجموعة العبايات المختارة</p>
+          <h1 class="hero-title">حضور هادئ، وقصّات مصممة لتليق بك</h1>
+          <p class="hero-subtitle">
+            في متجر <strong>ELYSOL | إيلي سول</strong> نعتني بأدق تفاصيل الأقمشة، انسيابية القصة، ولمسات التشطيب اليومية والمناسبات الخاصة.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#featured" class="btn btn-primary">تصفّح العبايات</a>
+            <a href="#categories" class="btn btn-outline">استكشف التصنيفات</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-badge">إصدار مختار</div>
+            <h2>عباية الأصالة</h2>
+            <p>قماش انسيابي بقصة عملية متقنة تناسب الإطلالات اليومية واللقاءات المسائية.</p>
+            <div class="hero-card-footer">
+              <span class="price">480 ر.س</span>
+              <button type="button" class="btn btn-small add-to-cart" data-id="asala" data-name="عباية الأصالة" data-price="480">
+                أضف إلى السلة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">الأقسام</span>
+          <h2 class="section-title">تصنيفات تناسب ذائقتك</h2>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card">
+            <h3>عبايات يومية وعملية</h3>
+            <p>خفيفة الانسياب ومريحة للحركة طوال اليوم بلمسات أنيقة هادئة.</p>
+          </article>
+          <article class="category-card">
+            <h3>بليزر ونصف بشت</h3>
+            <p>قصّات هندسية واضحة تمنح إطلالة رسمية متزنة وسهلة التنسيق.</p>
+          </article>
+          <article class="category-card">
+            <h3>عبايات المناسبات</h3>
+            <p>خامات فاخرة وتفاصيل متقنة لإطلالات المساء والاجتماعات المميزة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">المختارات</span>
+          <h2 class="section-title">أبرز تصاميم إيلي سول</h2>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <article class="product-card">
+            <div class="product-swatch swatch-noir">
+              <span class="product-label">الأكثر طلباً</span>
+            </div>
+            <div class="product-body">
+              <span class="product-category">كلاسيكي</span>
+              <h3>عباية الأصالة</h3>
+              <p class="product-desc">قصة مستقيمة أنيقة مع أكمام مريحة وتفصيل ناعم على الأطراف.</p>
+              <div class="product-footer">
+                <span class="price">480 ر.س</span>
+                <button type="button" class="btn btn-small add-to-cart" data-id="asala" data-name="عباية الأصالة" data-price="480">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-swatch swatch-sand">
+              <span class="product-label">مختارة</span>
+            </div>
+            <div class="product-body">
+              <span class="product-category">انسيابية</span>
+              <h3>عباية سُمو</h3>
+              <p class="product-desc">تصميم يجمع بين البساطة والوقار بخامة ناعمة الملمس وثابتة الشكل.</p>
+              <div class="product-footer">
+                <span class="price">520 ر.س</span>
+                <button type="button" class="btn btn-small add-to-cart" data-id="sumu" data-name="عباية سُمو" data-price="520">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-swatch swatch-olive">
+              <span class="product-label">جديد</span>
+            </div>
+            <div class="product-body">
+              <span class="product-category">بليزر</span>
+              <h3>عباية سُلاف</h3>
+              <p class="product-desc">قصة بليزر عصرية بخطوط نظيفة تناسب أوقات العمل والزيارات.</p>
+              <div class="product-footer">
+                <span class="price">550 ر.س</span>
+                <button type="button" class="btn btn-small add-to-cart" data-id="sulaf" data-name="عباية سُلاف" data-price="550">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-swatch swatch-plum">
+              <span class="product-label">إصدار خاص</span>
+            </div>
+            <div class="product-body">
+              <span class="product-category">نصف بشت</span>
+              <h3>عباية وِثاق</h3>
+              <p class="product-desc">توازن متقن بين الرحابة والفخامة مع تشطيب دقيق للتفاصيل.</p>
+              <div class="product-footer">
+                <span class="price">590 ر.س</span>
+                <button type="button" class="btn btn-small add-to-cart" data-id="withaq" data-name="عباية وِثاق" data-price="590">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div>
+          <span class="section-kicker">فلسفة التصميم</span>
+          <h2 class="section-title">كل قطعة تحكي هدوءاً وإتقاناً</h2>
+          <p class="story-text">
+            نؤمن أن العباية المثالية لا تطغى على حضورك، بل تبرزه. نختار خامات مريحة ونعمل على قصّات متزنة تمنحك الثقة في كل خطوة.
+          </p>
+        </div>
+        <div class="features-list">
+          <div class="feature-item">
+            <strong>خيارات دفع مرنة</strong>
+            <span>مدى، Apple Pay، وتابي لتجربة شراء ميسّرة.</span>
+          </div>
+          <div class="feature-item">
+            <strong>شحن وتوصيل</strong>
+            <span>تجهيز الطلبات بعناية وشحن إلى مختلف المناطق.</span>
+          </div>
+          <div class="feature-item">
+            <strong>عناية واهتمام</strong>
+            <span>إرشادات واضحة للعناية بالقماش للحفاظ على جودته.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-brand">
+          <span class="brand-en">ELYSOL</span>
+          <span class="brand-divider">|</span>
+          <span class="brand-ar">إيلي سول</span>
+        </div>
+        <p class="footer-copy">تفاصيل تشبهك، وفخامة تليق بك.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>التواصل</h3>
+        <p>الموقع: <a href="https://elysolabaya.com" target="_blank" rel="noopener noreferrer">elysolabaya.com</a></p>
+        <p>البريد: <a href="mailto:elysol.abaya@gmail.com">elysol.abaya@gmail.com</a></p>
+        <p>الهاتف: <a href="tel:+966552794443">+966552794443</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> ELYSOL | إيلي سول. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true">
+    <div class="cart-header">
+      <h2>سلة التسوق</h2>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">السلة فارغة حالياً.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>الإجمالي</span>
+        <strong id="cartTotal">0 ر.س</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="clearCartBtn">إفراغ السلة</button>
+    </div>
+  </aside>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
