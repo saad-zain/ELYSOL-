@@ -94,7 +94,7 @@ clearCartBtn?.addEventListener("click", () => {
 renderCart();
 
 /* =========================================================================
-   بطاقات المميزات: ظهور متتابع عند النزول + تفاعل لمسي على الجوال
+   بطاقات المميزات: ظهور متتابع أوضح عند النزول + تفاعل لمسي على الجوال
    ========================================================================= */
 (function initFeatureCardsMotion() {
   const cards = Array.from(document.querySelectorAll(".highlight-card"));
@@ -117,16 +117,18 @@ renderCart();
           }
         });
       },
-      { threshold: 0.16, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
     );
 
     cards.forEach((card) => observer.observe(card));
   }
 
+  let touchReleaseTimer = null;
   cards.forEach((card) => {
     card.addEventListener(
       "touchstart",
       () => {
+        if (touchReleaseTimer) window.clearTimeout(touchReleaseTimer);
         cards.forEach((other) => {
           if (other !== card) other.classList.remove("is-touched");
         });
@@ -138,7 +140,17 @@ renderCart();
     card.addEventListener(
       "touchend",
       () => {
-        window.setTimeout(() => card.classList.remove("is-touched"), 240);
+        touchReleaseTimer = window.setTimeout(() => {
+          card.classList.remove("is-touched");
+        }, 420);
+      },
+      { passive: true }
+    );
+
+    card.addEventListener(
+      "touchcancel",
+      () => {
+        card.classList.remove("is-touched");
       },
       { passive: true }
     );
@@ -154,6 +166,7 @@ renderCart();
   const pinchLayer = document.getElementById("galleryPinchLayer");
   const mainImage = document.getElementById("galleryMainImage");
   const zoomLens = document.getElementById("zoomLens");
+  const zoomBadge = document.getElementById("zoomStatusBadge");
   const captionEl = document.getElementById("galleryCaption");
   const dotsContainer = document.getElementById("galleryDots");
   const counterEl = document.getElementById("galleryCounter");
@@ -176,13 +189,15 @@ renderCart();
   let activeIndex = 0;
   let fadeTimeoutId = null;
 
-  // حالة التكبير والسحب على الجوال
+  // حالة التكبير والسحب على الجوال (مع تتبع نقطة المنتصف وتفادي تعارض التكبير مع المتصفح)
   let mobileScale = 1;
   let mobilePanX = 0;
   let mobilePanY = 0;
   let lastTapTime = 0;
   let pinchStartDist = 0;
   let pinchStartScale = 1;
+  let pinchOriginClientX = 0;
+  let pinchOriginClientY = 0;
   let isPinching = false;
   let touchStartX = 0;
   let touchStartY = 0;
@@ -190,7 +205,7 @@ renderCart();
   let swipeLock = null; // 'horizontal' | 'vertical' | null
 
   // حالة العدسة الدائرية للماوس
-  const ZOOM_FACTOR = 2.15;
+  const ZOOM_FACTOR = 2.2;
   let lensTargetX = 0;
   let lensTargetY = 0;
   let lensCurrentX = 0;
@@ -198,16 +213,12 @@ renderCart();
   let lensVisible = false;
   let rafId = null;
 
-  function applyMobileTransform(instant = false) {
-    pinchLayer.classList.toggle("is-gesturing", instant);
-    pinchLayer.style.transform = `translate3d(${mobilePanX}px, ${mobilePanY}px, 0) scale(${mobileScale})`;
-  }
-
-  function resetMobileZoom() {
-    mobileScale = 1;
-    mobilePanX = 0;
-    mobilePanY = 0;
-    applyMobileTransform(false);
+  function syncZoomBadge() {
+    if (!zoomBadge) return;
+    const isZoomed = mobileScale > 1.02;
+    zoomBadge.classList.toggle("is-visible", isZoomed);
+    zoomBadge.textContent = `${mobileScale.toFixed(1).replace(/\.0$/, "")}x`;
+    stage.classList.toggle("is-zoomed-in", isZoomed);
   }
 
   function clampMobilePan() {
@@ -221,6 +232,43 @@ renderCart();
     const maxY = ((mobileScale - 1) * rect.height) / 2;
     mobilePanX = Math.max(-maxX, Math.min(maxX, mobilePanX));
     mobilePanY = Math.max(-maxY, Math.min(maxY, mobilePanY));
+  }
+
+  function applyMobileTransform(instant = false) {
+    pinchLayer.classList.toggle("is-gesturing", instant);
+    pinchLayer.style.transform = `translate3d(${mobilePanX}px, ${mobilePanY}px, 0) scale(${mobileScale})`;
+    syncZoomBadge();
+  }
+
+  function resetMobileZoom() {
+    mobileScale = 1;
+    mobilePanX = 0;
+    mobilePanY = 0;
+    isPinching = false;
+    applyMobileTransform(false);
+  }
+
+  function zoomTowardPoint(targetScale, clientX, clientY) {
+    const rect = stage.getBoundingClientRect();
+    const clampedScale = Math.max(1, Math.min(3, targetScale));
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const offsetX = clientX - centerX;
+    const offsetY = clientY - centerY;
+
+    if (clampedScale <= 1) {
+      mobileScale = 1;
+      mobilePanX = 0;
+      mobilePanY = 0;
+    } else {
+      const prevScale = mobileScale;
+      const ratio = clampedScale / prevScale;
+      mobilePanX = mobilePanX * ratio - offsetX * (ratio - 1);
+      mobilePanY = mobilePanY * ratio - offsetY * (ratio - 1);
+      mobileScale = clampedScale;
+      clampMobilePan();
+    }
+    applyMobileTransform(false);
   }
 
   function renderDots() {
@@ -291,11 +339,11 @@ renderCart();
 
   function stepLensLoop() {
     if (!zoomLens) return;
-    lensCurrentX += (lensTargetX - lensCurrentX) * 0.24;
-    lensCurrentY += (lensTargetY - lensCurrentY) * 0.24;
+    lensCurrentX += (lensTargetX - lensCurrentX) * 0.25;
+    lensCurrentY += (lensTargetY - lensCurrentY) * 0.25;
 
     const rect = stage.getBoundingClientRect();
-    const lensRadius = zoomLens.offsetWidth / 2 || 82;
+    const lensRadius = zoomLens.offsetWidth / 2 || 85;
     const clampedX = Math.max(0, Math.min(rect.width, lensCurrentX));
     const clampedY = Math.max(0, Math.min(rect.height, lensCurrentY));
 
@@ -304,7 +352,7 @@ renderCart();
 
     zoomLens.style.backgroundPosition = `${bgX}px ${bgY}px`;
     zoomLens.style.transform = `translate3d(${clampedX - lensRadius}px, ${clampedY - lensRadius}px, 0) scale(${
-      lensVisible ? 1 : 0.92
+      lensVisible ? 1 : 0.9
     })`;
 
     if (lensVisible || Math.abs(lensTargetX - lensCurrentX) > 0.3 || Math.abs(lensTargetY - lensCurrentY) > 0.3) {
@@ -315,7 +363,7 @@ renderCart();
   }
 
   function showLensAt(clientX, clientY) {
-    if (!zoomLens || window.innerWidth <= 640 || mobileScale > 1) return;
+    if (!zoomLens || window.innerWidth <= 640 || mobileScale > 1.02) return;
     const rect = stage.getBoundingClientRect();
     lensTargetX = clientX - rect.left;
     lensTargetY = clientY - rect.top;
@@ -362,21 +410,33 @@ renderCart();
 
   window.addEventListener("resize", updateLensBackgroundSize, { passive: true });
 
-  // تفاعلات الجوال: سحب للتنقل + ضغط مزدوج + تقريب بإصبعين
+  // تفاعلات الجوال: سحب للتنقل + ضغط مزدوج + تقريب بإصبعين داخل حاوية المعرض
   function getTouchDistance(t1, t2) {
     const dx = t1.clientX - t2.clientX;
     const dy = t1.clientY - t2.clientY;
     return Math.hypot(dx, dy);
   }
 
+  function getTouchMidpoint(t1, t2) {
+    return {
+      x: (t1.clientX + t2.clientX) / 2,
+      y: (t1.clientY + t2.clientY) / 2
+    };
+  }
+
   stage.addEventListener(
     "touchstart",
     (e) => {
       if (e.touches.length === 2) {
+        // منع تكبير كامل الصفحة أثناء التقريب بإصبعين على صورة المنتج
+        if (e.cancelable) e.preventDefault();
         isPinching = true;
         swipeLock = null;
         pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
         pinchStartScale = mobileScale;
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        pinchOriginClientX = mid.x;
+        pinchOriginClientY = mid.y;
         return;
       }
 
@@ -385,10 +445,9 @@ renderCart();
         const now = Date.now();
 
         if (now - lastTapTime < 280) {
-          mobileScale = mobileScale > 1 ? 1 : 2;
-          mobilePanX = 0;
-          mobilePanY = 0;
-          applyMobileTransform(false);
+          if (e.cancelable) e.preventDefault();
+          const nextScale = mobileScale > 1.02 ? 1 : 2.1;
+          zoomTowardPoint(nextScale, touch.clientX, touch.clientY);
           lastTapTime = 0;
           return;
         }
@@ -400,26 +459,42 @@ renderCart();
         swipeLock = null;
       }
     },
-    { passive: true }
+    { passive: false }
   );
 
   stage.addEventListener(
     "touchmove",
     (e) => {
       if (isPinching && e.touches.length === 2) {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         const dist = getTouchDistance(e.touches[0], e.touches[1]);
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
         if (pinchStartDist > 0) {
           const rawScale = pinchStartScale * (dist / pinchStartDist);
-          mobileScale = Math.max(1, Math.min(3, rawScale));
+          const nextScale = Math.max(1, Math.min(3, rawScale));
+          const deltaMidX = mid.x - pinchOriginClientX;
+          const deltaMidY = mid.y - pinchOriginClientY;
+          pinchOriginClientX = mid.x;
+          pinchOriginClientY = mid.y;
+
+          const rect = stage.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const offsetX = mid.x - centerX;
+          const offsetY = mid.y - centerY;
+          const ratio = nextScale / mobileScale;
+
+          mobilePanX = mobilePanX * ratio - offsetX * (ratio - 1) + deltaMidX;
+          mobilePanY = mobilePanY * ratio - offsetY * (ratio - 1) + deltaMidY;
+          mobileScale = nextScale;
           clampMobilePan();
           applyMobileTransform(true);
         }
         return;
       }
 
-      if (e.touches.length === 1 && mobileScale > 1) {
-        e.preventDefault();
+      if (e.touches.length === 1 && mobileScale > 1.02) {
+        if (e.cancelable) e.preventDefault();
         const touch = e.touches[0];
         const dx = touch.clientX - touchStartX;
         const dy = touch.clientY - touchStartY;
@@ -432,14 +507,14 @@ renderCart();
         return;
       }
 
-      if (e.touches.length === 1 && mobileScale === 1) {
+      if (e.touches.length === 1 && mobileScale <= 1.02) {
         const touch = e.touches[0];
         const dx = touch.clientX - touchStartX;
         const dy = touch.clientY - touchStartY;
         if (!swipeLock && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
           swipeLock = Math.abs(dx) > Math.abs(dy) * 1.25 ? "horizontal" : "vertical";
         }
-        if (swipeLock === "horizontal") {
+        if (swipeLock === "horizontal" && e.cancelable) {
           e.preventDefault();
         }
       }
@@ -452,16 +527,20 @@ renderCart();
     (e) => {
       if (e.touches.length < 2) {
         isPinching = false;
-        applyMobileTransform(false);
+        if (mobileScale < 1.05) {
+          resetMobileZoom();
+        } else {
+          clampMobilePan();
+          applyMobileTransform(false);
+        }
       }
 
-      if (e.changedTouches.length === 1 && mobileScale === 1 && swipeLock === "horizontal") {
+      if (e.changedTouches.length === 1 && mobileScale <= 1.02 && swipeLock === "horizontal") {
         const endTouch = e.changedTouches[0];
         const deltaX = endTouch.clientX - touchStartX;
         const elapsed = Date.now() - touchStartTime;
 
-        if (Math.abs(deltaX) > 45 && elapsed < 700) {
-          // في RTL: السحب لليسار ينتقل للصورة التالية، ولليمين ينتقل للسابقة
+        if (Math.abs(deltaX) > 42 && elapsed < 750) {
           if (deltaX < 0) {
             selectSlide(activeIndex + 1);
           } else {
